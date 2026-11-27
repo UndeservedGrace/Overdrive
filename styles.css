@@ -1,6 +1,5 @@
 /* ==============================
    OVERDRIVE CHARACTER SHEET
-   Screen layout + controlled 2-page print layout
 ================================= */
 
 :root {
@@ -236,7 +235,6 @@ body {
 .complication-area { height: 0.82in; }
 .description-area { height: 1.42in; }
 
-/* Footer stays in its own reserved bottom area */
 .footer {
     position: absolute;
     right: 0.4in;
@@ -291,7 +289,6 @@ body {
         page-break-after: auto;
     }
 
-    /* Slightly tighter page-one spacing */
     .page-one .header {
         margin-bottom: 11px;
     }
@@ -314,7 +311,6 @@ body {
         padding-bottom: 6px;
     }
 
-    /* Keep page two's five sections and footer inside the page */
     .page-two .header {
         margin-bottom: 11px;
     }
