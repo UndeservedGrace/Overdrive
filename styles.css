@@ -1,0 +1,344 @@
+/* ==============================
+   OVERDRIVE CHARACTER SHEET
+   Screen layout + controlled 2-page print layout
+================================= */
+
+:root {
+    --midnight: #101A30;
+    --navy: #1B2B49;
+    --accent: #5279A8;
+    --steel: #60738D;
+    --paper: #FFFFFF;
+    --ink: #17191D;
+    --muted: #777777;
+    --rule: #D8DDE4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    padding: 30px;
+    background: var(--midnight);
+    color: var(--ink);
+}
+
+.sheet {
+    position: relative;
+    width: 8.5in;
+    height: 11in;
+    margin: 0 auto 30px;
+    padding: 0.38in 0.4in 0.65in;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 5px solid var(--accent);
+    padding-bottom: 10px;
+    margin-bottom: 13px;
+}
+
+.logo {
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: var(--midnight);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.header-subtitle {
+    margin-top: 5px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: #666;
+}
+
+.header-right {
+    margin-top: 0;
+    text-align: right;
+}
+
+/* Sections */
+.section {
+    margin: 0 0 9px;
+    border: 1px solid #B8B8B8;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.section-title {
+    min-height: 29px;
+    padding: 7px 10px 6px;
+    border-left: 5px solid var(--accent);
+    background: var(--navy);
+    color: #E8EEF5;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.section-content {
+    padding: 8px 10px;
+}
+
+/* Identity */
+.identity-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+}
+
+.field {
+    margin-bottom: 7px;
+}
+
+.field:last-child {
+    margin-bottom: 0;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.write-line {
+    height: 19px;
+    border-bottom: 1px solid #999;
+}
+
+/* Attributes and defenses */
+.stat-layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 14px;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 14px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 28px;
+    padding: 3px 6px;
+    border-bottom: 1px solid #CCC;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.stat-box {
+    display: inline-block;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 23px;
+    border: 1px solid #999;
+}
+
+.defense-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+}
+
+.defense-item {
+    padding: 5px 7px;
+    border: 1px solid #CCC;
+    text-align: center;
+}
+
+.defense-item strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #777;
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.defense-value {
+    height: 19px;
+    border-bottom: 1px solid #999;
+}
+
+/* Skills */
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+}
+
+.skill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 27px;
+    padding: 2px;
+    border-bottom: 1px solid #DDD;
+    font-size: 9px;
+}
+
+.skill-value {
+    display: inline-block;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 19px;
+    border: 1px solid #AAA;
+}
+
+/* Handwriting areas */
+.large-writing-area,
+.small-writing-area,
+.powers-area,
+.complication-area,
+.description-area {
+    width: 100%;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 22px,
+        #E0E0E0 22px,
+        #E0E0E0 23px
+    );
+}
+
+.large-writing-area { height: 1.6in; }
+.small-writing-area { height: 0.48in; }
+.powers-area { height: 1.72in; }
+.complication-area { height: 0.82in; }
+.description-area { height: 1.42in; }
+
+/* Footer stays in its own reserved bottom area */
+.footer {
+    position: absolute;
+    right: 0.4in;
+    bottom: 0.22in;
+    left: 0.4in;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 2px solid var(--accent);
+    color: #888;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* ==============================
+   PRINT
+================================= */
+
+@page {
+    size: letter portrait;
+    margin: 0;
+}
+
+@media print {
+    html, body {
+        width: 8.5in;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .sheet {
+        display: block;
+        width: 8.5in;
+        height: 11in;
+        min-height: 11in;
+        margin: 0 !important;
+        padding: 0.32in 0.4in 0.68in !important;
+        box-shadow: none !important;
+        overflow: hidden;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .sheet:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    /* Slightly tighter page-one spacing */
+    .page-one .header {
+        margin-bottom: 11px;
+    }
+
+    .page-one .section {
+        margin-bottom: 7px;
+    }
+
+    .page-one .section-content {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .page-one .skill-row {
+        height: 26px;
+    }
+
+    .page-one .advantages-section .section-content {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    /* Keep page two's five sections and footer inside the page */
+    .page-two .header {
+        margin-bottom: 11px;
+    }
+
+    .page-two .section {
+        margin-bottom: 7px;
+    }
+
+    .page-two .section-content {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .page-two .powers-area { height: 1.55in; }
+    .page-two .small-writing-area { height: 0.40in; }
+    .page-two .complication-area { height: 0.70in; }
+    .page-two .description-area { height: 1.28in; }
+
+    .footer {
+        bottom: 0.22in;
+    }
+
+    .section-title {
+        background: var(--navy) !important;
+        color: #E8EEF5 !important;
+    }
+}
